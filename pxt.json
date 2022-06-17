@@ -4,7 +4,8 @@
     "dependencies": {
         "core": "*",
         "radio": "*",
-        "microphone": "*"
+        "microphone": "*",
+        "COMU RADIOS EJEMPLO 3": "github:fltprogramadora/comu-radios-ejemplo-3#master"
     },
     "files": [
         "main.blocks",

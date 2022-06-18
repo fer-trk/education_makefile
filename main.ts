@@ -15,6 +15,11 @@ function CONTAR_CUANDO_ME_QUEDO_SIN_ANGUILAS () {
         basic.clearScreen()
     }
 }
+function DETERMINAR_PECES_EN_EL_RIO () {
+    ANGUILAS_SIN_PESCAR = ANGUILAS_SIN_PESCAR - ANGUILAS_PESCADAS
+    BESUGOS_SIN_PESCAR = BESUGOS_SIN_PESCAR - BESUGOS_PESCADOS
+    CORVINAS_SIN_PESCAR = CORVINAS_PESCADAS - CORVINAS_PESCADAS
+}
 function CUANDO_ME_QUEDO_SIN_BESUGOS () {
     if (BESUGOS_SIN_PESCAR == 0) {
         basic.showLeds(`
@@ -29,10 +34,12 @@ function CUANDO_ME_QUEDO_SIN_BESUGOS () {
     }
 }
 input.onButtonPressed(Button.A, function () {
-    PECES_TOTALES_DE_CADA_ESPECIE = 255
-    ANGUILAS = randint(1, input.lightLevel())
-    BESUGOS = randint(1, input.lightLevel())
-    CORVINAS = randint(1, input.lightLevel())
+    ANGUILAS_PESCADAS = randint(1, input.lightLevel())
+    BESUGOS_PESCADOS = randint(1, input.lightLevel())
+    CORVINAS_PESCADAS = randint(1, input.lightLevel())
+    ANGUILAS_SIN_PESCAR = ANGUILAS_TOTALES - ANGUILAS_PESCADAS
+    BESUGOS_SIN_PESCAR = BESUGOS_TOTALES - BESUGOS_PESCADOS
+    CORVINAS_SIN_PESCAR = CORVINAS_TOTALES - CORVINAS_PESCADAS
 })
 function CUANDO_ME_QUEDO_SIN_CORVINAS () {
     if (CORVINAS_SIN_PESCAR == 0) {
@@ -53,7 +60,7 @@ input.onButtonPressed(Button.AB, function () {
     CUANDO_ME_QUEDO_SIN_CORVINAS()
 })
 input.onButtonPressed(Button.B, function () {
-    DETERMINAR_PECES_EN_EL_MAR()
+    DETERMINAR_PECES_EN_EL_RIO()
     basic.showLeds(`
         . . # . .
         . . # . .
@@ -62,7 +69,11 @@ input.onButtonPressed(Button.B, function () {
         . . # . .
         `)
     basic.pause(2000)
-    basic.showNumber(ANGUILAS_SIN_PESCAR)
+    if (ANGUILAS_SIN_PESCAR <= 0) {
+        basic.showNumber(0)
+    } else {
+        basic.showNumber(ANGUILAS_SIN_PESCAR)
+    }
     basic.clearScreen()
     basic.showLeds(`
         # . . . .
@@ -72,7 +83,11 @@ input.onButtonPressed(Button.B, function () {
         # . . . .
         `)
     basic.pause(2000)
-    basic.showNumber(BESUGOS_SIN_PESCAR)
+    if (BESUGOS_SIN_PESCAR <= 0) {
+        basic.showNumber(0)
+    } else {
+        basic.showNumber(BESUGOS_SIN_PESCAR)
+    }
     basic.clearScreen()
     basic.showLeds(`
         . . . . .
@@ -82,22 +97,26 @@ input.onButtonPressed(Button.B, function () {
         . . . . .
         `)
     basic.pause(2000)
-    basic.showNumber(CORVINAS_SIN_PESCAR)
+    if (CORVINAS_SIN_PESCAR <= 0) {
+        basic.showNumber(0)
+    } else {
+        basic.showNumber(CORVINAS_SIN_PESCAR)
+    }
     basic.clearScreen()
     RONDAS_DE_PESCA += 1
 })
-function DETERMINAR_PECES_EN_EL_MAR () {
-    CORVINAS_SIN_PESCAR = input.lightLevel() - ANGUILAS
-    BESUGOS_SIN_PESCAR = input.lightLevel() - BESUGOS
-    ANGUILAS_SIN_PESCAR = input.lightLevel() - CORVINAS
-}
+let CORVINAS_PESCADAS = 0
 let CORVINAS_SIN_PESCAR = 0
-let CORVINAS = 0
-let BESUGOS = 0
-let ANGUILAS = 0
-let PECES_TOTALES_DE_CADA_ESPECIE = 0
+let BESUGOS_PESCADOS = 0
 let BESUGOS_SIN_PESCAR = 0
+let ANGUILAS_PESCADAS = 0
 let ANGUILAS_SIN_PESCAR = 0
+let CORVINAS_TOTALES = 0
+let BESUGOS_TOTALES = 0
+let ANGUILAS_TOTALES = 0
 let RONDAS_DE_PESCA = 0
 RONDAS_DE_PESCA = 0
+ANGUILAS_TOTALES = 255
+BESUGOS_TOTALES = 255
+CORVINAS_TOTALES = 255
 basic.showString("PESCAR")
